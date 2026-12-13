@@ -1,0 +1,1360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="build" content="20261212a1">
+<!--buildguard-->
+<script>/* never run an old build: reload once if this tab holds a different one */
+(function(){try{var m=document.querySelector('meta[name="build"]');if(!m)return;var b=m.content,k='dd-build',seen=localStorage.getItem(k);
+if(seen&&seen!==b&&!sessionStorage.getItem('dd-bounced')){localStorage.setItem(k,b);sessionStorage.setItem('dd-bounced','1');
+location.replace(location.pathname+(location.search?location.search+'&':'?')+'b='+encodeURIComponent(b));return;}
+localStorage.setItem(k,b);}catch(e){}})();
+</script>
+<!--/buildguard-->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>try{var l=localStorage.getItem('dd-logo');if(l==='2'||l==='3')document.documentElement.setAttribute('data-logo',l)}catch(e){}</script>
+<script>/* the report follows the accent colour picked on the dashboard */
+(function(){try{var a=JSON.parse(localStorage.getItem('dd-appearance')||'{}')||{};
+if(/^#[0-9a-f]{6}$/i.test(a.accent||'')&&a.accent.toLowerCase()!=='#ff5a1e'){var d=document.documentElement;d.setAttribute('data-accent',a.accent);d.style.setProperty('--ac',a.accent);}
+if(a.lang==='ar'){var h=document.documentElement;h.setAttribute('lang','ar');h.setAttribute('dir','rtl');}else if(a.lang==='tr'){document.documentElement.setAttribute('lang','tr');}}catch(e){}})();
+</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff8b46'/%3E%3Cstop offset='1' stop-color='%23ff4d0f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cg transform='translate(2 2) scale(.875)' fill='none' stroke='%231a0d06' stroke-width='2.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 24V8l6 9 6-9v16'/%3E%3Cpath d='M27.5 8H20.5v16h7M20.5 16h5'/%3E%3C/g%3E%3C/svg%3E">
+<script>/* a stored session: do not paint a sign-in card while we check it */
+try{if(localStorage.getItem('dd-token')||sessionStorage.getItem('dd-token'))document.documentElement.setAttribute('data-session','1');}catch(e){}
+</script>
+<title>Cutting analysis report · Cutting Production</title>
+<style>
+:root{--ink:#1b1a17;--muted:#6f6a60;--line:#e6e0d4;--soft:#faf7f0;--ac:#ff5a1e;--ac2:#c9430f;--neg:#c0392b}
+html[data-accent]{--ac2:color-mix(in srgb,var(--ac) 72%,#000)}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#f2ede4;color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--ac2)}
+#gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+html[data-session="1"] #gate{display:none !important}
+#bootWait{position:fixed;inset:0;z-index:340;display:flex;align-items:center;justify-content:center;background:var(--bg);padding:24px}
+#bootWait[hidden]{display:none !important}
+.bw-card{max-width:340px;text-align:center;font:500 14px/1.65 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.bw-card p{margin:0 0 12px}
+.bw-card .bw-spin{width:26px;height:26px;margin:0 auto 14px;border-radius:50%;border:3px solid currentColor;border-top-color:transparent;opacity:.5;animation:bwspin .9s linear infinite}
+@keyframes bwspin{to{transform:rotate(360deg)}}
+@media print{
+  /* the heading and its sentence stay on the page the table starts on, and the
+     header row repeats if the table runs over */
+  .netsec h3,.netsec .lead{break-after:avoid;break-inside:avoid}
+  .netsec table{break-inside:auto}
+  .netsec thead{display:table-header-group}
+  .netsec tr{break-inside:avoid}#bootWait{display:none !important}}
+
+#gate[hidden],#app[hidden]{display:none !important}
+.gcard{width:100%;max-width:390px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 24px;box-shadow:0 18px 40px rgba(30,24,15,.10)}
+.gbrand{display:flex;gap:10px;align-items:center;margin-bottom:18px}
+.glogo{width:38px;height:38px;border-radius:10px;background:linear-gradient(140deg,var(--ac),color-mix(in srgb,var(--ac) 78%,#000));color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;letter-spacing:.5px}
+.glogo{color:#1a0d06}
+.glogo svg{width:74%;height:74%;display:none}
+.glogo .m1{display:block}
+html[data-logo="2"] .glogo .m1,html[data-logo="3"] .glogo .m1{display:none}
+html[data-logo="2"] .glogo .m2,html[data-logo="3"] .glogo .m3{display:block}
+.gword{display:flex;align-items:center;gap:8px;margin:0 0 14px}
+.gword b{font-size:16px;font-weight:700;letter-spacing:-.015em;color:var(--ink)}
+.gword i{flex:1;height:1px;background:var(--line);border-radius:1px}
+.bar .b .blk{display:flex;flex-direction:column;line-height:1.15}
+.bar .b .blk b{font-size:13px;font-weight:700}
+.bar .b .blk span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.gbrand b{display:block;font-size:14px}.gbrand span{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+.gcard h1{font-size:19px;margin:0 0 4px}
+.gsub{margin:0 0 18px;color:var(--muted);font-size:13px}
+.gfield{display:block;margin-bottom:12px}
+.gfield span{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.gfield input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:14px;background:#fff;color:var(--ink)}
+.gfield input:focus{outline:2px solid color-mix(in srgb,var(--ac) 35%,transparent);border-color:var(--ac)}
+.galt{text-align:center;font-size:12px;margin:10px 0 0}
+.galt button{background:none;border:0;color:var(--ac);font:inherit;cursor:pointer;padding:2px 4px}
+.galt button:hover{text-decoration:underline}
+.grem{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--mut);margin:2px 0 6px;cursor:pointer;user-select:none}
+.grem input{width:15px;height:15px;accent-color:var(--ac);cursor:pointer;margin:0}
+.gerr{background:#fdeceb;border:1px solid #f5c9c5;color:#a3271b;border-radius:9px;padding:9px 11px;font-size:13px;margin-bottom:12px}
+.gbtn{width:100%;padding:11px 14px;border:0;border-radius:10px;background:var(--ac);color:#fff;font-size:14px;font-weight:650;cursor:pointer}
+.gbtn:disabled{opacity:.6;cursor:default}
+.gfoot{margin:16px 0 0;font-size:11px;color:var(--muted);text-align:center}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px 20px;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.bar .b{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14px}
+.bar .b .glogo{width:28px;height:28px;border-radius:8px;font-size:12px}
+.bar .sp{flex:1}
+.bar .who{font-size:12px;color:var(--muted)}
+.bar button,.bar a.btn{white-space:nowrap;font:inherit;font-size:13px;padding:7px 13px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;text-decoration:none}
+.bar button.pri{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:650}
+.sheet{max-width:860px;margin:26px auto 60px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:40px 46px 46px;box-shadow:0 10px 30px rgba(30,24,15,.06)}
+.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ac2);font-weight:700}
+h1.t{font-size:29px;line-height:1.15;margin:8px 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:14px;margin:0 0 20px}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 0;margin-bottom:22px}
+.meta div span{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.meta div b{font-size:14px;font-weight:650}
+.summary{border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:16px 18px;margin:0 0 18px}
+.summary h2{margin:0 0 8px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ac2)}
+.summary p{margin:0 0 8px;font-size:14px}
+.summary p:last-child{margin:0}
+h2{font-size:16px;margin:28px 0 4px;letter-spacing:-.005em}
+h2 .n{color:var(--ac);font-weight:800;margin-right:7px}
+h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:16px 0 2px}
+.lead{color:var(--muted);font-size:13px;margin:0 0 12px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 4px}
+.kpi{border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:var(--soft)}
+.kpi b{display:block;font-size:19px;letter-spacing:-.02em}
+.kpi span{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.chart{width:100%;height:auto;display:block;margin:4px 0 2px}
+.clab{font:12px -apple-system,Segoe UI,Roboto,Arial,sans-serif;fill:#3d3a34}
+.cval{font:11px -apple-system,Segoe UI,Roboto,Arial,sans-serif;fill:#6f6a60}
+.caxis{font:10px -apple-system,Segoe UI,Roboto,Arial,sans-serif;fill:#8b857a}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 4px}
+th{text-align:left;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:650;border-bottom:1px solid var(--line);padding:7px 8px}
+td{padding:6.5px 8px;border-bottom:1px solid #f2ede4;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:700;border-top:1px solid var(--line);border-bottom:0}
+.cap{font-size:12px;color:var(--muted);margin:2px 0 0}
+ul.find{margin:8px 0 0;padding-left:20px}
+ul.find li{margin-bottom:8px}
+ul.find b{font-weight:650}
+.note{border-left:3px solid var(--ac);background:var(--soft);padding:12px 14px;border-radius:0 9px 9px 0;font-size:13px;margin:14px 0 0}
+.src{font-size:12px;color:var(--muted);border-top:1px solid var(--line);margin-top:24px;padding-top:14px}
+.src b{color:var(--ink)}
+.phead{display:none;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:16px;font-size:10px;color:var(--muted)}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:640px){
+  .sheet{padding:24px 16px;margin:10px}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .meta{grid-template-columns:repeat(2,1fr)}
+  .bar{padding:8px 12px;gap:8px}
+  .bar .who{display:none}
+  .bar button,.bar a.btn{font-size:12px;padding:6px 10px}
+  table{font-size:11px}
+  th{font-size:10px;padding:6px 6px}
+  td{padding:5px 6px}
+}
+/* report controls */
+.ctrls{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:10px 12px;margin:0 0 10px}
+.ctrls .sp{flex:1}
+.ctl{display:flex;flex-direction:column;gap:4px}
+.ctl>span{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ctl select{font:inherit;font-size:13px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);max-width:230px}
+.sheet .btn{font:inherit;font-size:12px;padding:7px 12px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.sheet .btn:hover{border-color:var(--ac)}
+.chips{font-size:12px;color:var(--muted);margin:0 0 18px;line-height:1.5}
+.po-tag{display:inline-block;margin-left:7px;font-size:10px;font-weight:600;letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:1px 5px;vertical-align:1px;white-space:nowrap}
+.rpair{display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap}
+.rdsel,.rtyp{display:flex;align-items:center;gap:6px}
+.rto{font-size:12px;color:var(--muted);padding:0 0 8px}
+#rFrom,#rTo{max-width:none;min-width:132px}
+.dtx{width:104px;padding:6px 9px;border-radius:calc(9px * var(--rk));border:1px solid var(--line2);background:var(--bg2);color:var(--tx);font:500 12px Inter,system-ui,sans-serif}
+.dtx:focus{outline:none;border-color:var(--accent)}
+.dterr{color:var(--accent);font-size:11px;font-weight:500}
+#rAll.on{border-color:var(--ac);color:var(--ac);font-weight:600}
+.rnote{font-size:12px;color:var(--muted);align-self:center;padding-bottom:2px}
+.loading{color:var(--muted);font-size:14px;padding:16px 0}
+.errbox{border:1px solid #f5c9c5;background:#fdeceb;color:#a3271b;border-radius:10px;padding:14px 16px;font-size:13px}
+@media (max-width:640px){.ctl{flex:1 1 44%}.ctl select{max-width:100%}
+  .rdsel{flex:1 1 100%}
+  .rdsel select{flex:1 1 0;min-width:0}
+  .rtyp{flex:1 1 100%}
+  .rtyp .dtx{flex:1 1 0;width:auto;min-width:0}
+  .rtyp .rto{flex:0 0 auto}
+  .rpair #rAll{flex:0 0 auto}
+  .bar button,.bar a.btn{white-space:nowrap}
+  .rnote{flex:1 1 100%}}
+@page{size:A4;margin:0}
+@media print{
+  #buildstamp{display:none !important}
+  html,body{background:#fff}
+  .bar,#gate{display:none !important}
+  .sheet{max-width:none;margin:0;border:0;border-radius:0;box-shadow:none;padding:14mm 14mm 12mm}
+  .ctrls,.chips{display:none !important}
+  .phead{display:flex}
+  body{font-size:10.5pt;line-height:1.45}
+  h1.t{font-size:22pt;margin-top:4px}
+  .sub{font-size:10.5pt;margin-bottom:12px}
+  h2{font-size:13pt;margin-top:16px}
+  h2 .n{font-size:13pt}
+  h3{font-size:8.5pt}
+  .lead{font-size:10pt}
+  .summary{padding:11px 13px;margin-bottom:12px}
+  .summary p{font-size:10pt}
+  .kpis{grid-template-columns:repeat(6,1fr);gap:7px}
+  .kpi{padding:8px 9px}
+  .kpi b{font-size:13.5pt}
+  .kpi span{font-size:7.5pt}
+  table{font-size:9pt;margin:6px 0 2px}
+  td{padding:4px 6px}
+  th{padding:4.5px 6px;font-size:8pt}
+  table.tight{font-size:7.2pt;table-layout:fixed}
+  table.tight td{padding:1.5px 4px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  table.tight th{padding:2.8px 4px}
+  col.c1{width:7%}col.c2{width:35%}col.c3{width:10%}col.c4{width:9%}col.c5{width:10%}col.c6{width:19%}col.c7{width:10%}
+  ul.find li{margin-bottom:4px}
+  .lead{margin-bottom:6px}
+  .cap{margin-top:0}
+  h2{margin-top:12px}
+  .src{margin-top:10px;padding-top:8px;font-size:9pt;line-height:1.4}
+  .note{margin-top:10px}
+  table.tight td{padding:1.2px 4px}
+  .summary h2{margin-top:0}
+  section,tr,.kpi,.chart,.note,.summary,table{break-inside:avoid;page-break-inside:avoid}
+  h2,h3{break-after:avoid}
+  thead{display:table-header-group}
+  .noprint{display:none !important}
+  .tw{overflow:visible}
+  a{color:inherit;text-decoration:none}
+  .pb{break-before:page;page-break-before:always}
+}
+.logo .mk{width:76%;height:76%;display:none}.logo .m1{display:block}html[data-logo="2"] .logo .m1,html[data-logo="3"] .logo .m1{display:none}html[data-logo="2"] .logo .m2,html[data-logo="3"] .logo .m3{display:block}
+html[dir="rtl"] .chart text{direction:ltr;text-anchor:start}
+.neg{color:var(--neg);font-weight:600}
+@media print{.neg{color:#b42318 !important}}
+</style>
+<script src="i18n.js?v=20261212a1"></script>
+<script src="sheet-core.js?v=20261212a1"></script>
+</head>
+<body>
+
+<div id="gate">
+  <form class="gcard" id="gform" novalidate onsubmit="return false">
+    <div class="gword"><b data-i18n-skip>Cutting Production</b><i></i></div>
+    <div class="gbrand"><div class="glogo" aria-label="Ahmed Mahmoud"><svg class="mk m1" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 24V8l6 9 6-9v16"/><path d="M27.5 8H20.5v16h7M20.5 16h5"/></svg><svg class="mk m2" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 25V9l11 10L27 9v16"/><path d="M21 3 11 29" stroke-width="1.6" stroke-dasharray="2.2 2.6" opacity=".7"/></svg><svg class="mk m3" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h17l5 5V27.5H5z" stroke-width="1.8" opacity=".75"/><path d="M9 21V11l3.2 4.6L15.4 11v10"/><path d="M23 11h-4.4v10H23M18.6 16h3.2"/></svg></div><div><b>Ahmed Mahmoud</b><span>Owner</span></div></div>
+    <h1>Sign in</h1>
+    <p class="gsub">The report opens with the same account you use for the dashboard.</p>
+    <label class="gfield"><span>Username or email</span><input id="gu" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+    <label class="gfield"><span>Password</span><input id="gp" type="password" autocomplete="current-password" required></label>
+    <label class="grem"><input type="checkbox" id="gRem" checked><span>Keep me signed in on this device</span></label>
+    <div class="gerr" id="gerr" hidden></div>
+    <button class="gbtn" id="gbtn" type="submit">Sign in</button>
+    <p class="galt" id="gSignupWrap" hidden><button type="button" id="gSignup">Create an account</button></p>
+    <p class="gfoot">Cutting Production dashboard</p>
+  </form>
+</div>
+
+<div id="bootWait" hidden><div class="bw-card"><div class="bw-spin" id="bootSpin"></div><p id="bootMsg">Opening the report…</p><button class="gbtn" id="bootRetry" hidden>Try again</button></div></div>
+<script>try{if(document.documentElement.getAttribute("data-session")==="1")document.getElementById("bootWait").hidden=false;}catch(e){}</script>
+<div id="app" hidden>
+  <div class="bar">
+    <div class="b"><div class="glogo" aria-label="Ahmed Mahmoud"><svg class="mk m1" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 24V8l6 9 6-9v16"/><path d="M27.5 8H20.5v16h7M20.5 16h5"/></svg><svg class="mk m2" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 25V9l11 10L27 9v16"/><path d="M21 3 11 29" stroke-width="1.6" stroke-dasharray="2.2 2.6" opacity=".7"/></svg><svg class="mk m3" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h17l5 5V27.5H5z" stroke-width="1.8" opacity=".75"/><path d="M9 21V11l3.2 4.6L15.4 11v10"/><path d="M23 11h-4.4v10H23M18.6 16h3.2"/></svg></div><div class="blk"><b data-i18n-skip>Cutting Production</b><span>Ahmed Mahmoud · Owner</span></div></div>
+    <div class="sp"></div>
+    <span class="who" id="who"></span>
+    <a class="btn noprint" href="index.html">Dashboard</a>
+    <button class="pri noprint" id="print">Print</button>
+    <button class="noprint" id="out">Sign out</button>
+  </div>
+
+  <main class="sheet" id="sheet"><div class="loading">Reading the cutting data…</div></main>
+</div>
+
+<script>
+const API = 'https://dailydashboard-api.usnycsll.workers.dev';
+const KEY = 'dd-token';
+const REMEMBER_KEY = 'dd-remember';
+const ALIVE_KEY = 'dd-alive';
+const SESSION_GRACE_MS = 5 * 60 * 1000;
+const $ = id => document.getElementById(id);
+let TOKEN = null;
+let SIGNUP_OK = false;
+/* the same session the dashboard signs in to: remembered in localStorage, or held
+   for this browser session only in sessionStorage when "keep me signed in" is off */
+try { TOKEN = localStorage.getItem(KEY) || sessionStorage.getItem(KEY); } catch (e) {}
+const rememberPref = () => { try { return localStorage.getItem(REMEMBER_KEY) !== '0'; } catch (e) { return true; } };
+function saveSession(t, remember) {
+  TOKEN = t || null;
+  try {
+    if (!t) { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); localStorage.removeItem(ALIVE_KEY); }
+    else {
+      localStorage.setItem(KEY, t); sessionStorage.removeItem(KEY);
+      localStorage.setItem(REMEMBER_KEY, remember === false ? '0' : '1');
+      localStorage.setItem(ALIVE_KEY, String(Date.now()));
+    }
+  } catch (e) {}
+}
+/* the same rule as the dashboard: a session that was not remembered ends with the
+   browser, and a new tab of the same browser session does not ask again */
+(function sessionAlive() {
+  try {
+    const remembered = localStorage.getItem(REMEMBER_KEY) !== '0';
+    const last = Number(localStorage.getItem(ALIVE_KEY) || 0);
+    if (!remembered && TOKEN && (!last || Date.now() - last > SESSION_GRACE_MS)) {
+      TOKEN = null; localStorage.removeItem(KEY); sessionStorage.removeItem(KEY);
+    }
+    localStorage.setItem(ALIVE_KEY, String(Date.now()));
+    setInterval(() => { try { localStorage.setItem(ALIVE_KEY, String(Date.now())); } catch (e) {} }, 60000);
+  } catch (e) {}
+})();
+/* language follows the same saved appearance record as the dashboard */
+try { const _ap = JSON.parse(localStorage.getItem('dd-appearance') || '{}') || {}; if (window.I18N) I18N.setLang(_ap.lang || 'en'); } catch (e) {}
+/* the dashboard hands the session over in the fragment (#t=...), so the report
+   opens signed in even when it arrives from another origin, e.g. an old
+   bookmark that was forwarded here, or a tab left open before the site moved. */
+(function () {
+  const m = /(?:^|[#&])t=([^&]+)/.exec(location.hash || '');
+  if (!m) return;
+  let t = '';
+  try { t = decodeURIComponent(m[1]); } catch (e) { return; }
+  if (!t) return;
+  saveSession(t, true);
+  try { localStorage.setItem('dd-last-active', String(Date.now())); } catch (e) {}
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+})();
+/* a handoff that arrives as a plain hash change (same document) still counts */
+window.addEventListener('hashchange', function () {
+  const m = /(?:^|[#&])t=([^&]+)/.exec(location.hash || '');
+  if (!m) return;
+  let t = '';
+  try { t = decodeURIComponent(m[1]); } catch (e) { return; }
+  if (!t || t === TOKEN) return;
+  saveSession(t, true);
+  try { localStorage.setItem('dd-last-active', String(Date.now())); } catch (e) {}
+  location.reload();
+});
+
+function showApp(user) {
+  bootWaitHide();
+  $('gate').hidden = true;
+  $('app').hidden = false;
+  if (user) $('who').textContent = (user.display_name || user.username || '') + (user.role ? ' · ' + user.role : '');
+}
+async function gateFlags() {
+  try {
+    const r = await fetch(API + '/api/auth/state', { cache: 'no-store' });
+    const j = await r.json();
+    SIGNUP_OK = j && j.signup === true;
+  } catch (e) { SIGNUP_OK = false; }
+  const w = $('gSignupWrap');
+  if (w) w.hidden = !SIGNUP_OK;
+}
+function showGate(msg) {
+  const rem = $('gRem');
+  if (rem) rem.checked = rememberPref();
+  bootWaitHide();
+  $('app').hidden = true;
+  $('gate').hidden = false;
+  const e = $('gerr');
+  if (msg) { e.hidden = false; e.textContent = msg; } else { e.hidden = true; e.textContent = ''; }
+}
+function bootWaitHide() {
+  const w = $('bootWait'); if (w) w.hidden = true;
+  document.documentElement.removeAttribute('data-session');
+}
+function bootWaitOffline() {
+  const w = $('bootWait'); if (!w) return;
+  const sp = $('bootSpin'); if (sp) sp.hidden = true;
+  $('bootMsg').textContent = 'Cannot reach the report right now. You are still signed in: this is the connection, not your session.';
+  const b = $('bootRetry'); b.hidden = false;
+  b.onclick = () => { b.disabled = true; b.textContent = 'Trying…'; location.reload(); };
+  w.hidden = false;
+}
+/* the session is the same one the dashboard keeps, under the same key, so
+   moving between the two pages never asks for a password. Only the API saying
+   the session is gone ends it: a 500 or a dropped connection does not. */
+async function me() {
+  if (!TOKEN) return { need: true };
+  try {
+    const r = await fetch(API + '/api/auth/me', { cache: 'no-store', headers: { authorization: 'Bearer ' + TOKEN } });
+    if (r.status === 401 || r.status === 403) return { need: true, gone: true };
+    if (!r.ok) return { offline: true };
+    const b = await r.json().catch(() => null);
+    if (!b || !b.user) return { offline: true };
+    return { user: b.user };
+  } catch (e) { return { offline: true }; }
+}
+const IDLE_MS = 45 * 60 * 1000;
+const IDLE_KEY = 'dd-last-active';
+const IDLE_FLAG = 'dd-signed-out';
+let idleAt = 0, idleTimer = null, idleTouchAt = 0;
+function idleStored() { try { return Number(localStorage.getItem(IDLE_KEY)) || 0; } catch (e) { return 0; } }
+function idleMark() { idleAt = Date.now(); try { localStorage.setItem(IDLE_KEY, String(idleAt)); } catch (e) {} }
+function idleActivity() {
+  const now = Date.now();
+  if (now - idleTouchAt < 4000) return;
+  idleTouchAt = now; idleMark();
+}
+/* signing out here also clears what the dashboard saved for the account that
+   was signed in: rows, figures and API bodies are that account's, and they must
+   not be there for whoever signs in next */
+function clearDashCaches() {
+  try {
+    Object.keys(localStorage).forEach(k => {
+      if (k.indexOf('dd-http-v1|') === 0 || k.indexOf('dd-range-v1') === 0 || k.indexOf('dd-figs-v1') === 0) localStorage.removeItem(k);
+    });
+  } catch (e) {}
+}
+async function idleExpire() {
+  if (idleTimer) { clearInterval(idleTimer); idleTimer = null; }
+  try { await fetch(API + '/api/auth/logout', { method: 'POST', headers: { authorization: 'Bearer ' + TOKEN } }); } catch (e) {}
+  try { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); localStorage.removeItem(IDLE_KEY); sessionStorage.setItem(IDLE_FLAG, '1'); } catch (e) {}
+  clearDashCaches();
+  TOKEN = null;
+  location.replace(location.pathname + location.search);
+}
+function idleStart() {
+  if (idleTimer) return;
+  ['mousemove', 'mousedown', 'keydown', 'scroll', 'touchstart', 'wheel'].forEach(ev =>
+    document.addEventListener(ev, idleActivity, { passive: true, capture: true }));
+  idleMark();
+  idleTimer = setInterval(() => {
+    if (!TOKEN) return;
+    if (Date.now() - Math.max(idleAt, idleStored()) >= IDLE_MS) idleExpire();
+  }, 10000);
+}
+async function boot() {
+  let notice = '';
+  try {
+    if (sessionStorage.getItem(IDLE_FLAG)) {
+      notice = 'You were signed out after 45 minutes of inactivity. Sign in again to continue.';
+      sessionStorage.removeItem(IDLE_FLAG);
+    }
+  } catch (e) {}
+  const last = idleStored();
+  if (TOKEN && last && Date.now() - last >= IDLE_MS) { idleExpire(); return; }
+  const u = await me();
+  if (u.user) { showApp(u.user); idleStart(); repBoot(); return; }
+  if (u.offline) { showOffline(); return; }
+  if (u.gone) { saveSession(null); TOKEN = null; }
+  await gateFlags();
+  showGate(notice);
+}
+/* the API is unreachable: keep the session and offer a retry, never a sign-out */
+function showOffline() {
+  bootWaitHide();
+  $('gate').hidden = true;
+  $('app').hidden = false;
+  const box = document.getElementById('sheet');
+  if (box) box.innerHTML = `<div class="errbox">${esc(T('rep.offline'))} <button class="btn" id="rRetry">${esc(T('rep.retry'))}</button></div>`;
+  const b = document.getElementById('rRetry');
+  if (b) b.onclick = () => { b.disabled = true; boot(); };
+}
+if ($('gSignup')) $('gSignup').addEventListener('click', () => { location.href = 'index.html#signup'; });
+$('gform').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  const login = $('gu').value.trim(), pw = $('gp').value;
+  if (!login || !pw) { showGate('Enter your username and password.'); return; }
+  $('gbtn').disabled = true; $('gbtn').textContent = 'Signing in…';
+  try {
+    const r = await fetch(API + '/api/auth/login', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ username: login, password: pw })
+    });
+    const b = await r.json().catch(() => ({}));
+    if (!r.ok || !b.token) {
+      const code = b.error || '';
+      showGate(code === 'bad_credentials' ? 'That username and password do not match an account.' : (b.hint || 'Could not sign in. Try again.'));
+      return;
+    }
+    /* a different account than the one whose data the dashboard saved: that
+       data is cleared before this session starts */
+    try {
+      const prev = localStorage.getItem('dd-acct');
+      const now = String((b.user && (b.user.id || b.user.username)) || '');
+      if (prev && now && prev !== now) clearDashCaches();
+      if (now) localStorage.setItem('dd-acct', now);
+    } catch (e) {}
+    saveSession(b.token, !($('gRem') && !$('gRem').checked));
+    try { localStorage.setItem('dd-last-active', String(Date.now())); } catch (e) {}
+    showApp(b.user || {}); idleStart(); repBoot();
+  } catch (e) {
+    showGate('Cannot reach the dashboard API right now. Check the connection and reload.');
+  } finally {
+    $('gbtn').disabled = false; $('gbtn').textContent = 'Sign in';
+  }
+});
+$('print').addEventListener('click', () => window.print());
+$('out').addEventListener('click', async () => {
+  try { await fetch(API + '/api/auth/logout', { method: 'POST', headers: { authorization: 'Bearer ' + TOKEN } }); } catch (e) {}
+  try { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); localStorage.removeItem(IDLE_KEY); } catch (e) {}
+  TOKEN = null; showGate();
+});
+
+/* ================= report: state and data ================= */
+const REP = {
+  rows: [], days: [], cache: {}, err: null, ready: false, src: 'live', meta: null, nets: null,
+  mode: 'dash',
+  f: { days: new Set(), projects: new Set(), dests: new Set(), batches: new Set(), shifts: new Set() }
+};
+const R_DIMS = [
+  { k: 'days', label: 'Day', val: e => e.date },
+  { k: 'projects', label: 'Project', val: e => e.project },
+  { k: 'dests', label: 'Destination', val: e => e.dest },
+  { k: 'batches', label: 'Batch', val: e => e.batch },
+  { k: 'shifts', label: 'Shift', val: e => (e.shift === '' ? '—' : String(e.shift)) }
+];
+const SIZE_ORDER = SIZE_IDX.map(j => AN_SIZE[H[j]] || H[j]);
+const fmt = n => (n === '' || n == null || isNaN(n)) ? '—' : Number(n).toLocaleString('en-US');
+const p1 = (a, b) => b ? (a / b * 100).toFixed(1) + '%' : '—';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const T = (k, ...a) => (window.I18N ? I18N.tf(k, ...a) : k);
+const tt = s => (window.I18N ? I18N.t(s) : s);
+const dayLong = d => { const dt = new Date(d + 'T00:00:00'); return isNaN(dt) ? d : dt.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
+const sizeClass = n => {
+  const i = SIZE_ORDER.indexOf(n);
+  return i <= 1 ? 'small' : i <= 5 ? 'core' : 'large';
+};
+
+function repEntry(r) {
+  const sizes = SIZE_IDX.map(j => [AN_SIZE[H[j]] || H[j], Number(r[j]) || 0]).filter(s => s[1] > 0);
+  return {
+    po: String(r[0] || '').trim(), project: String(r[1] || '').trim() || '—',
+    batch: String(r[2] || '').trim(), laying: r[3] === '' ? '' : Number(r[3]),
+    sizes, qty: Number(r[QTY]) || 0, type: String(r[TYPE] || '').trim(),
+    date: String(r[DATE] || ''), rec: String(r[REC] || '').trim(), sv: String(r[SV] || '').trim(),
+    shift: r[SHIFT] === '' || r[SHIFT] == null ? '' : String(Number(r[SHIFT])),
+    dest: String(r[DEST] || '').trim() || 'Not sent', status: String(r[STATUS] || '').trim()
+  };
+}
+async function repFetch(path) {
+  const r = await fetch(API + path, { cache: 'no-store', headers: { authorization: 'Bearer ' + TOKEN } });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+function repReadUrl() {
+  const u = new URL(location.href);
+  const raw = u.searchParams.get('an');
+  if (raw != null) {
+    REP.mode = 'an';
+    try {
+      const o = JSON.parse(raw) || {};
+      R_DIMS.forEach(d => { if (Array.isArray(o[d.k])) REP.f[d.k] = new Set(o[d.k].map(String)); });
+    } catch (e) {}
+  } else {
+    const d = u.searchParams.get('day');
+    if (d) REP.f.days = new Set([d]);
+  }
+}
+function repWriteUrl() {
+  const u = new URL(location.href);
+  const o = {};
+  R_DIMS.forEach(d => { if (REP.f[d.k].size) o[d.k] = [...REP.f[d.k]]; });
+  u.searchParams.set('an', JSON.stringify(o));
+  u.searchParams.delete('day');
+  REP.mode = 'an';
+  try { history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) {}
+}
+/* the sheet he imported lives in this browser (same origin, same record the
+   dashboard writes), so the report reads the same rows for the same day */
+const IMP_DB = 'dd-import', IMP_STORE = 'sheet', IMP_KEY = 'current';
+function repReadImport() {
+  return new Promise(res => {
+    let req;
+    try { req = indexedDB.open(IMP_DB, 1); } catch (e) { return res(null); }
+    req.onupgradeneeded = () => { try { req.result.createObjectStore(IMP_STORE); } catch (e) {} };
+    req.onerror = () => res(null);
+    req.onsuccess = () => {
+      const db = req.result;
+      let g;
+      try { g = db.transaction(IMP_STORE, 'readonly').objectStore(IMP_STORE).get(IMP_KEY); } catch (e) { db.close(); return res(null); }
+      g.onsuccess = () => { const v = g.result; db.close(); res(v || null); };
+      g.onerror = () => { db.close(); res(null); };
+    };
+  });
+}
+
+async function repLoad() {
+  const imp = await repReadImport();
+  if (imp && Array.isArray(imp.rows) && imp.rows.length) {
+    REP.src = 'file';
+    REP.meta = imp;
+    REP.nets = imp.nets || null;
+    const days = [...new Set(imp.rows.map(r => String(r[20] || '')).filter(Boolean))].sort();
+    if (!days.length) throw new Error('the sheet you imported has no date column');
+    REP.days = days;
+    /* the first open lands on the latest day; once a range has been chosen,
+       an empty day set means every day and must stay that way */
+    if (REP.mode === 'dash' && !REP.f.days.size) REP.f.days = new Set([days[days.length - 1]]);
+    let want = REP.f.days.size ? [...REP.f.days].filter(x => days.includes(x)) : days.slice();
+    if (!want.length) want = [days[days.length - 1]];
+    REP.days.forEach(dt => {
+      REP.cache[dt] = imp.rows.filter(r => String(r[20] || '') === dt).map(repEntry);
+    });
+    REP.rows = want.reduce((a, dt) => a.concat(REP.cache[dt] || []), []);
+    return;
+  }
+  const d = await repFetch('/api/days');
+  REP.days = (d.days || []).map(x => x.date).filter(Boolean).sort();
+  if (!REP.days.length) throw new Error('no cutting days');
+  if (REP.mode === 'dash' && !REP.f.days.size) REP.f.days = new Set([REP.days[REP.days.length - 1]]);
+  let want = REP.f.days.size ? [...REP.f.days].filter(x => REP.days.includes(x)) : REP.days.slice();
+  if (!want.length) want = [REP.days[REP.days.length - 1]];
+  await Promise.all(want.map(repLoadDay));
+  REP.rows = want.reduce((a, dt) => a.concat(REP.cache[dt] || []), []);
+  /* the same plan the dashboard reads: without it this page had no Net table
+     for anyone reading from the server, only for someone with the sheet in
+     their own browser */
+  const [pr, mr] = await Promise.all([
+    repFetch('/api/plan').catch(() => null),
+    repFetch('/api/models').catch(() => null)
+  ]);
+  if (pr && Array.isArray(pr.rows) && pr.rows.length) REP.nets = { sheet: pr.sheet || 'Project', rows: pr.rows, names: pr.names || {} };
+  if (mr && Array.isArray(mr.rows)) REP.models = mr.rows;
+}
+async function repLoadDay(date) {
+  if (REP.cache[date]) return;
+  const d = await repFetch('/api/day/' + encodeURIComponent(date));
+  REP.cache[date] = (d.rows || []).map(repEntry);
+}
+const repPass = (e, skip) => {
+  for (const d of R_DIMS) {
+    if (d.k === skip) continue;
+    const s = REP.f[d.k];
+    if (s.size && !s.has(d.val(e))) return false;
+  }
+  return true;
+};
+const repRows = () => REP.rows.filter(e => repPass(e, null));
+function repAgg(rows, keyFn) {
+  const m = new Map();
+  rows.forEach(e => {
+    const k = keyFn(e);
+    let o = m.get(k);
+    if (!o) { o = { key: k, qty: 0, entries: 0, batches: new Set(), pos: new Set(), dests: new Map(), lays: [] }; m.set(k, o); }
+    o.qty += e.qty; o.entries++;
+    if (e.batch) o.batches.add(e.batch);
+    if (e.po) o.pos.add(e.po);
+    o.dests.set(e.dest, (o.dests.get(e.dest) || 0) + e.qty);
+    if (e.laying !== '') o.lays.push(e.laying);
+  });
+  return [...m.values()].sort((a, b) => b.qty - a.qty);
+}
+const topKey = m => { let k = '', v = -1; m.forEach((q, d) => { if (q > v) { v = q; k = d; } }); return k; };
+function repStats(rows) {
+  const total = rows.reduce((a, e) => a + e.qty, 0);
+  const sizeMap = new Map();
+  rows.forEach(e => e.sizes.forEach(([n, q]) => sizeMap.set(n, (sizeMap.get(n) || 0) + q)));
+  const sizes = SIZE_ORDER.filter(n => sizeMap.has(n)).map(n => ({ key: n, val: sizeMap.get(n) }));
+  const cls = { small: 0, core: 0, large: 0 };
+  sizes.forEach(s => { cls[sizeClass(s.key)] += s.val; });
+  return {
+    rows, total, sizes, cls,
+    byDest: repAgg(rows, e => e.dest),
+    byProj: repAgg(rows, e => e.project),
+    byBatch: repAgg(rows, e => e.batch || '—'),
+    dates: [...new Set(rows.map(e => e.date).filter(Boolean))].sort(),
+    shifts: [...new Set(rows.map(e => e.shift).filter(s => s !== ''))].sort(),
+    recs: [...new Set(rows.map(e => e.rec).filter(Boolean))],
+    statusN: rows.filter(e => e.status).length,
+    typeN: rows.filter(e => e.type).length,
+    cut: rows.reduce((a, e) => a + e.sizes.reduce((x, s) => x + s[1], 0), 0),
+    allow: rows.reduce((a, e) => a + Math.round(e.qty * 0.05), 0),
+    sizeOk: rows.filter(e => e.sizes.length && e.sizes.reduce((a, s) => a + s[1], 0) === e.qty).length
+  };
+}
+/* ---------- charts ---------- */
+function hbars(items) {
+  const W = 760, rowH = 30, barX = 250, barW = 400, H = items.length * rowH + 8;
+  const max = Math.max(1, ...items.map(i => i.val));
+  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img">`;
+  items.forEach((it, i) => {
+    const y = 8 + i * rowH, w = Math.max(2, (it.val / max) * barW);
+    s += `<text x="0" y="${y + 11}" class="clab">${esc(it.label)}</text>`
+      + `<rect x="${barX}" y="${y}" width="${barW}" height="14" rx="3" fill="#f1ece2"/>`
+      + `<rect x="${barX}" y="${y}" width="${w.toFixed(1)}" height="14" rx="3" fill="var(--ac)"/>`
+      + `<text x="${barX + barW + 8}" y="${y + 11}" class="cval">${esc(it.note)}</text>`;
+  });
+  return s + '</svg>';
+}
+function niceStep(max) {
+  const raw = (max || 1) / 4, p = Math.pow(10, Math.floor(Math.log10(raw || 1))), m = raw / p;
+  return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p;
+}
+function cols(items, H) {
+  const W = 760, L = 52, R = 10, TOP = 22, BASE = H - 56;
+  const max = Math.max(1, ...items.map(i => i.val));
+  const step = niceStep(max), top = Math.ceil(max / step) * step;
+  const y = v => BASE - (v / top) * (BASE - TOP);
+  let s = `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img">`;
+  for (let v = 0; v <= top + 0.001; v += step) {
+    s += `<line x1="${L}" y1="${y(v).toFixed(1)}" x2="${W - R}" y2="${y(v).toFixed(1)}" stroke="#eee8dc"/>`
+      + `<text x="${L - 8}" y="${(y(v) + 4).toFixed(1)}" class="caxis" text-anchor="end">${fmt(v)}</text>`;
+  }
+  const n = items.length, gap = 8;
+  const cw = Math.max(10, Math.min(46, (W - L - R - gap * (n + 1)) / n));
+  const span = n * cw + (n - 1) * gap;
+  const x0 = L + Math.max(0, (W - L - R - span) / 2);
+  items.forEach((it, i) => {
+    const x = x0 + i * (cw + gap), h = Math.max(1.5, BASE - y(it.val)), cx = x + cw / 2;
+    s += `<rect x="${x.toFixed(1)}" y="${(BASE - h).toFixed(1)}" width="${cw.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="var(--ac)"/>`
+      + `<text x="${cx.toFixed(1)}" y="${(BASE - h - 5).toFixed(1)}" class="cval" text-anchor="middle">${fmt(it.val)}</text>`
+      + `<text x="${cx.toFixed(1)}" y="${BASE + 16}" class="caxis" text-anchor="middle" transform="rotate(-35 ${cx.toFixed(1)} ${BASE + 16})">${esc(it.label)}</text>`;
+  });
+  return s + '</svg>';
+}
+
+/* ================= report: render ================= */
+const chipsText = () => {
+  const parts = [];
+  R_DIMS.forEach(d => {
+    const s = REP.f[d.k];
+    if (!s.size) return;
+    if (d.k === 'days' && s.size > 2) {
+      const dd = [...s].sort();
+      parts.push(tt(d.label) + ': ' + dayLong(dd[0]) + ' \u2013 ' + dayLong(dd[dd.length - 1]) + ' (' + dd.length + ' days)');
+      return;
+    }
+    const vals = [...s].map(v => (d.k === 'days' ? dayLong(v) : v));
+    const shown = vals.length > 2 ? vals.slice(0, 2).join(', ') + ' +' + (vals.length - 2) : vals.join(', ');
+    parts.push(tt(d.label) + ': ' + shown);
+  });
+  return parts.length ? parts.join('  ·  ') : T('rep.nofilter');
+};
+/* the range the report is showing: from-day, to-day, or every day. The day set
+   in REP.f.days is the one source of truth, so the control, the URL and every
+   section always agree */
+function repRange() {
+  const sel = [...REP.f.days].filter(d => REP.days.includes(d)).sort();
+  const first = REP.days[0] || '', last = REP.days[REP.days.length - 1] || '';
+  const allOn = !sel.length || (sel.length === REP.days.length && REP.days.length > 1);
+  return { allOn, from: allOn ? first : sel[0], to: allOn ? last : sel[sel.length - 1], sel };
+}
+function repSetRange(from, to) {
+  if (!REP.days.length) return;
+  const a = REP.days.includes(from) ? from : REP.days[0];
+  let b = REP.days.includes(to) ? to : REP.days[REP.days.length - 1];
+  if (b < a) b = a;
+  REP.f.days = new Set(REP.days.filter(d => d >= a && d <= b));
+  REP.lastRange = { from: a, to: b };
+}
+/* 9 Dec 2026 -> 9-12, so the typed From and To boxes show the range on screen
+   in the same dash the boxes read back */
+function shortD(iso) { return ddFieldDate(iso); }
+function repRangeNote(R) {
+  if (!REP.days.length) return '';
+  if (R.allOn) return tt('All days') + ' \u00b7 ' + REP.days.length + ' ' + tt('days');
+  if (R.from === R.to) return dayLong(R.from);
+  return dayLong(R.from) + ' \u2013 ' + dayLong(R.to) + ' \u00b7 ' + R.sel.length + ' ' + tt('days');
+}
+function ctrlsHtml() {
+  const one = k => (REP.f[k].size === 1 ? [...REP.f[k]][0] : '');
+  const opt = (v, label, sel) => `<option value="${esc(v)}"${sel === v ? ' selected' : ''}>${esc(label)}</option>`;
+  const R = repRange();
+  const days = REP.days.slice().reverse().map(d => opt(d, dayLong(d), '')).join('');
+  const dests = [...new Set(REP.rows.map(e => e.dest))].sort().map(v => opt(v, v, one('dests'))).join('');
+  const projs = [...new Set(REP.rows.map(e => e.project))].sort().map(v => opt(v, v, one('projects'))).join('');
+  return `<div class="ctrls noprint">
+    <div class="ctl"><span>${tt('Days')}</span>
+      <div class="rpair">
+        <span class="rdsel">
+          <select id="rFrom"${R.allOn ? ' disabled' : ''}>${days}</select>
+          <span class="rto">${tt('to')}</span>
+          <select id="rTo"${R.allOn ? ' disabled' : ''}>${days}</select>
+        </span>
+        <button class="btn${R.allOn ? ' on' : ''}" id="rAll">${R.allOn ? tt('All days') + ' \u00b7 on' : tt('All days')}</button>
+        <span class="rtyp">
+        <input id="rFromT" class="dtx" type="text" placeholder="${esc(tt('From 1-12'))}" aria-label="${esc(tt('From date'))}" autocomplete="off" spellcheck="false" inputmode="numeric" value="${R.allOn ? '' : esc(shortD(R.from))}">
+        <span class="rto">${tt('to')}</span>
+        <input id="rToT" class="dtx" type="text" placeholder="${esc(tt('To 9-12'))}" aria-label="${esc(tt('To date'))}" autocomplete="off" spellcheck="false" inputmode="numeric" value="${R.allOn ? '' : esc(shortD(R.to))}">
+        </span>
+        <span id="rTypeErr" class="dterr"></span>
+        <span class="rnote" id="rNote">${esc(repRangeNote(R))}</span>
+      </div>
+    </div>
+    <label class="ctl"><span>${tt('Destination')}</span><select id="rDest">${opt('', tt('All'), one('dests'))}${dests}</select></label>
+    <label class="ctl"><span>${tt('Project')}</span><select id="rProj">${opt('', tt('All'), one('projects'))}${projs}</select></label>
+    <div class="sp"></div>
+    <button class="btn" id="rClear">${tt('Clear filters')}</button>
+  </div>
+  <div class="chips" id="rChips">${esc(chipsText())}</div>`;
+}
+function table(head, body, cls) {
+  return `<div class="tw"><table${cls ? ' class="' + cls + '"' : ''}><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+}
+const th = (t, n) => `<th${n ? ' class="n"' : ''}>${esc(t)}</th>`;
+const td = (t, n, c) => `<td${n ? ' class="n"' : ''}${c ? ' class="' + c + '"' : ''}>${t}</td>`;
+const poList = s => s.size <= 2 ? [...s].join(', ') : [...s].slice(0, 2).join(', ') + ' +' + (s.size - 2);
+/* a project named in a sentence carries its PO, so the sentence and the table
+   under it say the same thing. Brackets read the same in either language. */
+const withPo = p => !p ? '\u2014' : (p.pos && p.pos.size ? p.key + ' (PO ' + poList(p.pos) + ')' : p.key);
+const layList = a => {
+  const v = a.slice().sort((x, y) => x - y);
+  return v.length <= 8 ? v.join(', ') : v.slice(0, 8).join(', ') + ' +' + (v.length - 8);
+};
+
+/* every PO a project carries, so the PO travels with the project name here too */
+function repPoIndex(rows) {
+  const m = new Map();
+  (rows || []).forEach(e => {
+    const k = normModel(e.project), po = String(e.po || '').trim();
+    if (!k || !po) return;
+    if (!m.has(k)) m.set(k, new Set());
+    m.get(k).add(po);
+  });
+  const out = new Map();
+  m.forEach((set, k) => out.set(k, [...set].sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))));
+  return out;
+}
+function repPoTag(idx, model) {
+  const list = idx.get(normModel(model)) || [];
+  return list.length ? '<span class="po-tag">PO ' + esc(list.join(' \u00b7 ')) + '</span>' : '';
+}
+
+/* the planned quantity per model, the 5% on it, this day's cut, and the balance.
+   Same calculation as the dashboard, from the same saved sheet. */
+function netSection(rows, multi, poIdx) {
+  if (!REP.nets || !REP.nets.rows || !REP.nets.rows.length) return '';
+  const r = netCalc(rows, REP.nets);
+  const f = v => (v == null || isNaN(v)) ? '—' : fmt(Math.round(v));
+  /* p1 here is a share of a total (a, b), not a plain percent, so the ratio
+     is formatted directly: 0.5287 must read 52.9%, not 5287.1% */
+  const ratio = v => (v == null || !isFinite(v)) ? '—' : (v * 100).toFixed(1) + '%';
+  const poI = poIdx || new Map();
+  const neg = v => v == null ? '—' : (v < 0 ? '<span class="neg">' + f(v) + '</span>' : f(v));
+  const body = r.list.map(x => `<tr>${td(esc((REP.nets.names && REP.nets.names[normModel(x.model)]) || x.model) + repPoTag(poI, x.model))}${td(f(x.net), 1)}${td(f(x.allow), 1)}${td(f(x.need), 1)}${td(f(x.cut), 1)}${td(x.cut > 0 ? neg(x.bal) : '—', 1)}${td(ratio(x.ratio), 1)}</tr>`).join('');
+  const tot = `<tr class="tot">${td(esc(tt('Total')) + ', the ' + r.cutModels + ' model' + (r.cutModels === 1 ? '' : 's') + ' ' + esc(multi ? 'cut in the days in view' : 'cut this day'))}${td(f(r.tot.net), 1)}${td(f(r.tot.allow), 1)}${td(f(r.tot.need), 1)}${td(f(r.tot.cut), 1)}${td(neg(r.tot.bal), 1)}${td(ratio(r.tot.net ? r.tot.cut / r.tot.net : null), 1)}</tr>`;
+  return `<div class="netsec"><h3>${esc(tt('Net, the 5% and the balance, per model'))}</h3>
+    <p class="lead">${esc('Net is the planned quantity for each model from the sheet\u2019s model table ("' + (REP.nets.sheet || 'Project') + '"); it is not per day. The cut is the rows of ' + (multi ? 'the days in view, so the balance moves with the range' : 'this day, so the balance moves with the day') + '.')}</p>
+    ${table(th('Model') + th('Net', 1) + th('5%', 1) + th('Net + 5%', 1) + th(multi ? 'Cut in range' : 'Cut this day', 1) + th('Balance', 1) + th('Cut / Net', 1), body + tot, 'tight')}
+    ${r.noNet ? `<p class="cap">${esc(r.noNet + ' model' + (r.noNet === 1 ? ' has' : 's have') + ' no row in that table, so their Net is unknown and is left out of the totals.')}</p>` : ''}</div>`;
+}
+
+function repRender() {
+  const sheet = document.getElementById('sheet');
+  if (!sheet) return;
+  if (REP.err) { sheet.innerHTML = `<div class="errbox">${esc(REP.err)}</div>`; return; }
+  const rows = repRows();
+  if (!rows.length) {
+    sheet.innerHTML = ctrlsHtml() + `<h1 class="t">${esc(tt('No rows match these filters.'))}</h1>`;
+    bindCtrls(); return;
+  }
+  const S = repStats(rows);
+  const n = S.rows.length, total = S.total, single = S.dates.length === 1, multi = !single;
+  const dword = multi ? 'the days in view' : 'this day';
+  const d0 = S.dates[0] || '', dN = S.dates[S.dates.length - 1] || '';
+  const dateLong = single ? dayLong(d0) : dayLong(d0) + ' – ' + dayLong(dN);
+  const title = single ? T('rep.title1', dateLong) : T('rep.titleN', S.dates.length);
+  const sub = single ? T('rep.sub1') : T('rep.subN', S.dates.length, dayLong(d0), dayLong(dN));
+  const today = new Date();
+  const genDate = dayLong(today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0'));
+  document.title = T('rep.doctitle', dateLong);
+
+  const pj = S.byProj, de = S.byDest;
+  const top3 = pj.slice(0, 3), top3q = top3.reduce((a, p) => a + p.qty, 0);
+  const cls = S.cls, sizeTot = cls.small + cls.core + cls.large || 1;
+
+  /* ---- summary ---- */
+  let sum = `<p>${esc(T('rep.sum.vol', fmt(total), n, pj.length, S.byBatch.length))}</p>`;
+  if (pj.length >= 3) sum += `<p>${esc(T('rep.sum.top', 3, p1(top3q, total), pj[0].key, p1(pj[0].qty, total)))}</p>`;
+  sum += `<p>${esc(T('ins.dest', de.map(d => T('ins.destItem', d.key, fmt(d.qty), p1(d.qty, total))).join(' · ')))}</p>`;
+  sum += `<p>${esc(T('rep.sum.size', p1(cls.large, sizeTot), p1(cls.core, sizeTot)))}</p>`;
+  sum += `<p>${esc(T('rep.sum.record', S.statusN, n, S.typeN, S.sizeOk))}</p>`;
+
+  /* ---- 1 destination ---- */
+  const big = de[0], small = de[de.length - 1];
+  const lead1 = de.length > 1
+    ? T('rep.lead.dest', big.key, fmt(big.qty), p1(big.qty, total), small.key, fmt(small.qty), p1(small.qty, total))
+    : T('rep.lead.destOne', big.key, fmt(big.qty), p1(big.qty, total));
+  let t1 = de.map(d => `<tr>${td(esc(d.key))}${td(fmt(d.entries), 1)}${td(fmt(d.qty), 1)}${td(p1(d.qty, total), 1)}${td(fmt(Math.round(d.qty / d.entries)), 1)}</tr>`).join('');
+  t1 += `<tr class="tot">${td(esc(tt('Total')))}${td(fmt(n), 1)}${td(fmt(total), 1)}${td('100%', 1)}${td(fmt(Math.round(total / n)), 1)}</tr>`;
+
+  /* ---- 2 projects ---- */
+  const lead2 = (pj.length >= 3
+    ? T('rep.lead.proj', pj.length, new Set(rows.map(e => e.po).filter(Boolean)).size, p1(top3q, total))
+    : T('rep.lead.projFew', pj.length, new Set(rows.map(e => e.po).filter(Boolean)).size))
+    + (pj.length ? ' ' + T('rep.lead.projTop', withPo(pj[0]), fmt(pj[0].qty), p1(pj[0].qty, total)) : '');
+  let t2 = pj.map(p => `<tr>${td(esc(p.key))}${td(esc(poList(p.pos)))}${td(fmt(p.entries), 1)}${td(fmt(p.qty), 1)}${td(p1(p.qty, total), 1)}${td(esc(topKey(p.dests)))}${td(fmt(Math.round(p.qty / p.entries)), 1)}</tr>`).join('');
+  t2 += `<tr class="tot">${td(esc(tt('Total')))}${td('')}${td(fmt(n), 1)}${td(fmt(total), 1)}${td('100%', 1)}${td('')}${td(fmt(Math.round(total / n)), 1)}</tr>`;
+
+  /* ---- 3 sizes ---- */
+  const lean = cls.large >= cls.core && cls.large >= cls.small ? 'large' : cls.core >= cls.small ? 'core' : 'small';
+  const lead3 = T('rep.lead.size', T('rep.lean.' + lean), p1(cls.large, sizeTot), p1(cls.core, sizeTot));
+  const tallest = S.sizes.slice().sort((a, b) => b.val - a.val)[0] || { key: '—', val: 0 };
+  const sixUp = S.sizes.filter(s => SIZE_ORDER.indexOf(s.key) >= SIZE_ORDER.indexOf('6XL')).reduce((a, s) => a + s.val, 0);
+  const cap3 = T('rep.cap.size', fmt(cls.large), p1(cls.large, sizeTot), fmt(cls.core), p1(cls.core, sizeTot),
+    fmt(cls.small), p1(cls.small, sizeTot), tallest.key, fmt(tallest.val));
+
+  /* ---- 4 layings and batches ---- */
+  const qmap = new Map();
+  rows.forEach(e => qmap.set(e.qty, (qmap.get(e.qty) || 0) + 1));
+  let commonQ = 0, commonN = 0;
+  qmap.forEach((c, q) => { if (c > commonN || (c === commonN && q > commonQ)) { commonN = c; commonQ = q; } });
+  const buckets = [[1, 100], [101, 300], [301, 600], [601, 900], [901, 1e9]].map(([a, b]) => ({
+    label: b >= 1e9 ? '901+' : a + '-' + b,
+    val: rows.filter(e => e.qty >= a && e.qty <= b).length
+  }));
+  const bigLays = rows.filter(e => e.qty >= 600), bigQ = bigLays.reduce((a, e) => a + e.qty, 0);
+  const lead4 = T('rep.lead.lay', fmt(commonQ), commonN, p1(commonQ * commonN, total), fmt(Math.max(...rows.map(e => e.qty))));
+  const cap4 = T('rep.cap.lay', commonN, n, fmt(commonQ), p1(commonQ * commonN, total), bigLays.length, fmt(600), p1(bigQ, total));
+  let t4 = S.byBatch.map(b => `<tr>${td(esc(b.key))}${td(esc(topKey(b.dests) ? [...b.pos][0] || '' : ''))}${td(fmt(b.entries), 1)}${td(fmt(b.qty), 1)}${td(fmt(Math.round(b.qty / b.entries)), 1)}${td(esc(layList(b.lays)))}</tr>`).join('');
+
+  /* ---- 5 recorded quantity, with the project's own block figures ----
+     Net and its 5% come from the sheet's model table, the cut runs over the whole
+     sheet, and today's cut is the day in view: the same numbers as the block at the
+     top of his sheet, per project, beside the line that carries them */
+  const CAP5 = 400;
+  const allE = (REP.meta && Array.isArray(REP.meta.rows) && REP.meta.rows.length) ? REP.meta.rows.map(repEntry) : rows;
+  const wholeList = (REP.nets && REP.nets.rows && REP.nets.rows.length) ? netCalc(allE, REP.nets) : null;
+  const wmap = new Map(wholeList ? wholeList.list.map(x => [normModel(x.model), x]) : []);
+  const dayCut = new Map();
+  rows.forEach(e => { const k = normModel(e.project); dayCut.set(k, (dayCut.get(k) || 0) + e.qty); });
+  const blockOf = e => wmap.get(normModel(e.project)) || null;
+  const qtyRows = rows.slice().sort((x, y) => y.qty - x.qty).slice(0, CAP5);
+  let t5 = qtyRows.map(e => {
+    const b = blockOf(e);
+    return `<tr>${td(esc(e.po), 1)}${td(esc(e.project))}${td(esc(e.batch), 1)}${td(esc(e.laying === '' ? '\u2014' : String(e.laying)), 1)}${td(fmt(e.qty), 1)}`
+      + `${td(b ? fmt(b.net) : '\u2014', 1)}${td(b ? fmt(Math.round(b.allow)) : '\u2014', 1)}${td(b ? fmt(b.cut) : '\u2014', 1)}${td(fmt(dayCut.get(normModel(e.project)) || 0), 1)}</tr>`;
+  }).join('');
+  const projSeen = new Map();
+  qtyRows.forEach(e => { const k = normModel(e.project); if (!projSeen.has(k)) { const b = blockOf(e); if (b) projSeen.set(k, b); } });
+  const pv = [...projSeen.values()];
+  const pNet = pv.reduce((acc, x) => acc + x.net, 0), pAllow = pv.reduce((acc, x) => acc + Math.round(x.allow), 0), pCut = pv.reduce((acc, x) => acc + x.cut, 0);
+  const pToday = [...new Set(qtyRows.map(e => normModel(e.project)))].reduce((acc, k) => acc + (dayCut.get(k) || 0), 0);
+  t5 += `<tr class="tot">${td('')}${td(esc(tt('Total')) + ' \u00b7 ' + projSeen.size + ' projects')}${td('')}${td('')}${td(fmt(total), 1)}${td(fmt(pNet), 1)}${td(fmt(pAllow), 1)}${td(fmt(pCut), 1)}${td(fmt(pToday), 1)}</tr>`;
+  const lead5 = T('rep.lead.block', fmt(total), n, fmt(pNet), fmt(pAllow), fmt(pCut), fmt(pToday));
+
+  /* ---- 6 findings ---- */
+  const F = [];
+  if (pj.length >= 3) F.push([T('rep.f.concT'), T('rep.f.concB', withPo(top3[0]), fmt(top3[0].qty), withPo(top3[1]), fmt(top3[1].qty), withPo(top3[2]), fmt(top3[2].qty), p1(top3q, total))]);
+  if (commonN >= 3 && commonQ > 0) F.push([T('rep.f.layT'), T('rep.f.layB', commonN, fmt(commonQ), p1(commonQ * commonN, total), bigLays.length, p1(bigQ, total))]);
+  F.push([T('rep.f.sizeT', T('rep.lean.' + lean)), T('rep.f.sizeB', p1(cls.large, sizeTot), p1(sixUp, sizeTot), fmt(sixUp), p1(cls.core, sizeTot))]);
+  F.push([T('rep.f.destT'), T('ins.dest', de.map(d => T('ins.destItem', d.key, fmt(d.qty), p1(d.qty, total))).join(' · '))]);
+  const tiny = pj.filter(p => p.qty > 0 && p.qty / total < 0.01).sort((a, b) => a.qty - b.qty)[0];
+  if (tiny && pj.length > 1) F.push([T('rep.f.smallT'), T('rep.f.smallB', tiny.key, [...tiny.pos].join(', ') || '\u2014', fmt(tiny.qty), p1(tiny.qty, total), tiny.entries)]);
+  if (single) F.push([T('rep.f.dayT'), T('rep.f.dayB', S.recs.length ? S.recs.join(', ') : '—')]);
+
+  /* ---- 6 the record ---- */
+  const Q = [
+    [T('rep.q.statusT'), S.statusN ? T('rep.q.statusSome', S.statusN, n) : T('rep.q.status', n, n)],
+    [T('rep.q.typeT'), S.typeN ? T('rep.q.typeSome', S.typeN, n) : T('rep.q.type', n, n)],
+    [T('rep.q.daysT'), single ? T('rep.q.days1') : T('rep.q.days', S.dates.length)],
+    [T('rep.q.sizesT'), S.sizeOk === n ? T('rep.q.sizes', S.sizeOk, n, fmt(total)) : T('rep.q.sizesSome', n - S.sizeOk, n)]
+  ];
+  const repeat = pj.length ? (() => {
+    const m = new Map();
+    rows.filter(e => e.project === pj[0].key).forEach(e => m.set(e.qty, (m.get(e.qty) || 0) + 1));
+    let q = 0, c = 0; m.forEach((cc, qq) => { if (cc > c) { c = cc; q = qq; } });
+    return c >= 2 ? { q, c } : null;
+  })() : null;
+  const note = repeat ? T('rep.note', T('rep.note.repeat', withPo(pj[0]), fmt(repeat.q), repeat.c)) : '';
+
+  /* ---- 7 every entry ---- */
+  const CAP = 400, shown = rows.slice().sort((a, b) => b.qty - a.qty).slice(0, CAP);
+  let t7 = shown.map(e => `<tr>${td(esc(e.po), 1)}${td(esc(e.project))}${td(esc(e.batch), 1)}${td(esc(e.laying === '' ? '—' : String(e.laying)), 1)}${td(fmt(e.qty), 1)}${td(esc(e.dest))}${td(fmt(e.sizes.length), 1)}</tr>`).join('');
+  t7 += `<tr class="tot">${td('')}${td(esc(tt('Total')))}${td('')}${td('')}${td(fmt(shown.reduce((a, e) => a + e.qty, 0)), 1)}${td('')}${td('')}</tr>`;
+
+  sheet.innerHTML = ctrlsHtml() + `
+    <div class="phead"><span>${esc(tt('Cutting Production'))} · ${esc(tt('Cutting analysis'))}</span><span>${esc(dateLong)} · ${esc(T('rep.generated', genDate))}</span></div>
+    <div class="eyebrow">${esc(tt('Cutting analysis'))}</div>
+    <h1 class="t">${esc(title)}</h1>
+    <p class="sub">${esc(sub)}</p>
+    <div class="meta">
+      <div><span>${esc(tt('Cutting date'))}</span><b>${esc(dateLong)}</b></div>
+      <div><span>${esc(tt('Shift'))}</span><b>${esc(S.shifts.length ? S.shifts.map(s => tt('Shift') + ' ' + s).join(', ') : '—')}</b></div>
+      <div><span>${esc(tt('Recorded by'))}</span><b>${esc(S.recs.length ? (S.recs.length > 2 ? S.recs.slice(0, 2).join(', ') + ' +' + (S.recs.length - 2) : S.recs.join(', ')) : '—')}</b></div>
+      <div><span>${esc(tt('Entries'))}</span><b>${esc(fmt(n) + ' ' + tt('layings'))}</b></div>
+    </div>
+    <div class="summary"><h2>${esc(tt('Summary'))}</h2>${sum}</div>
+    <div class="kpis">
+      <div class="kpi"><b>${fmt(total)}</b><span>${esc(tt('pieces cut'))}</span></div>
+      <div class="kpi"><b>${fmt(n)}</b><span>${esc(tt('layings'))}</span></div>
+      <div class="kpi"><b>${fmt(pj.length)}</b><span>${esc(tt('projects'))}</span></div>
+      <div class="kpi"><b>${fmt(S.byBatch.length)}</b><span>${esc(tt('batches'))}</span></div>
+      <div class="kpi"><b>${fmt(de.length)}</b><span>${esc(tt('destinations'))}</span></div>
+      <div class="kpi"><b>${fmt(Math.round(total / n))}</b><span>${esc(tt('pcs / laying'))}</span></div>
+    </div>
+    <section>
+      <h2><span class="n">1</span>${esc(tt(multi ? 'Where the days went' : 'Where the day went'))}</h2>
+      <p class="lead">${esc(lead1)}</p>
+      ${hbars(de.map(d => ({ label: d.key, val: d.qty, note: fmt(d.qty) + ' pcs' })))}
+      ${table(th('Destination') + th('Entries', 1) + th('Pieces', 1) + th('Share', 1) + th('Avg per entry', 1), t1)}
+    </section>
+    <section class="pb">
+      <h2><span class="n">2</span>${esc(tt('Projects and orders'))}</h2>
+      <p class="lead">${esc(lead2)}</p>
+      ${hbars(pj.slice(0, 12).map(p => ({ label: p.key, val: p.qty, note: fmt(p.qty) + ' pcs' })))}
+      ${table(th('Project / colour') + th('PO') + th('Entries', 1) + th('Pieces', 1) + th('Share', 1) + th('Sent to') + th('Avg per laying', 1), t2)}
+    </section>
+    <section>
+      <h2><span class="n">3</span>${esc(tt('Size mix'))}</h2>
+      <p class="lead">${esc(lead3)}</p>
+      ${cols(S.sizes, 250)}
+      <p class="cap">${esc(cap3)}</p>
+    </section>
+    <section>
+      <h2><span class="n">4</span>${esc(tt('Batches and laying sizes'))}</h2>
+      <p class="lead">${esc(lead4)}</p>
+      ${cols(buckets, 205)}
+      <p class="cap">${esc(cap4)}</p>
+      <h3>${esc(tt('Batches, largest first'))}</h3>
+      ${table(th('Batch') + th('Project') + th('Entries', 1) + th('Pieces', 1) + th('Avg laying', 1) + th('Layings', 1), t4)}
+    </section>
+    <section>
+      <h2><span class="n">5</span>${esc(tt('Recorded quantity and the project block'))}</h2>
+      <p class="lead">${esc(lead5)}</p>
+      <div class="kpis">
+        <div class="kpi"><b>${fmt(total)}</b><span>${esc(tt('recorded'))}</span></div>
+        <div class="kpi"><b>${fmt(pNet)}</b><span>${esc(tt('Net, whole project'))}</span></div>
+        <div class="kpi"><b>${fmt(pAllow)}</b><span>${esc(tt('5% of the Net'))}</span></div>
+        <div class="kpi"><b>${fmt(pCut)}</b><span>${esc(tt('cut, all days'))}</span></div>
+        <div class="kpi"><b>${fmt(pToday)}</b><span>${esc(tt(multi ? 'cut in range' : 'cut today'))}</span></div>
+      </div>
+      ${table(th('PO', 1) + th('Project / colour') + th('Batch', 1) + th('Laying', 1) + th('Recorded', 1) + th('Net', 1) + th('5%', 1) + th('Cut, all days', 1) + th(multi ? 'Cut in range' : 'Cut today', 1), t5, 'tight')}
+      <p class="cap">${esc(rows.length > CAP5 ? T('rep.cap.qtyCap', CAP5, n) : '')}</p>
+      <div class="note">${esc(tt('Net is the project\u2019s planned quantity from the sheet\u2019s model table, the 100%. The 5% is that figure times 5%. Cut, all days, is everything the whole sheet records for the project; ' + (multi ? 'Cut in range is what the days in view record for it' : 'Cut today is what this day records for it') + '. Recorded is this line\u2019s own quantity.'))}</div>
+      ${netSection(rows, multi, repPoIndex(allE))}
+    </section>
+    <section>
+      <h2><span class="n">6</span>${esc(tt('What the numbers say'))}</h2>
+      <ul class="find">${F.map(([a, b]) => `<li><b>${esc(a)}</b> ${esc(b)}</li>`).join('')}</ul>
+    </section>
+    <section class="pb">
+      <h2><span class="n">7</span>${esc(tt('What to fix in the record'))}</h2>
+      <ul class="find">${Q.map(([a, b]) => `<li><b>${esc(a)}</b> ${esc(b)}</li>`).join('')}</ul>
+      ${note ? `<div class="note">${esc(note)}</div>` : ''}
+    </section>
+    <section>
+      <h2><span class="n">8</span>${esc(tt(multi ? 'Every entry of the days in view' : 'Every entry of the day'))}</h2>
+      <p class="lead">${esc(rows.length > CAP ? T('rep.entriesCap', CAP, n) : T('rep.entriesAll', n))}</p>
+      ${table(th('PO', 1) + th('Project / colour') + th('Batch', 1) + th('Laying', 1) + th('Pieces', 1) + th('Sent to') + th('Sizes', 1), t7, 'tight')}
+    </section>
+    <section>
+      <h2><span class="n">9</span>${esc(tt('Source and method'))}</h2>
+      <p class="lead">${esc(T('rep.src.body'))}</p>
+      <p class="src" style="border-top:0;margin-top:0;padding-top:0"><b>${esc(tt('Source.'))}</b> ${esc(REP.src === 'file'
+        ? 'your uploaded sheet "' + ((REP.meta && REP.meta.name) || 'sheet') + '", read in this browser'
+        : T('rep.src.live'))}</p>
+      <p class="src"><b>${esc(tt('Filters'))}</b> ${esc(chipsText())}</p>
+      <p class="src"><b>${esc(tt('Method.'))}</b> ${esc(T('rep.src.method', fmt(total), n, dateLong, genDate))}</p>
+    </section>`;
+  bindCtrls();
+  if (window.I18N && I18N.lang !== 'en') { try { I18N.apply(sheet); } catch (e) {} }
+}
+function bindCtrls() {
+  const on = (id, dim, multi) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('change', () => {
+      REP.f[dim] = el.value ? new Set([el.value]) : new Set();
+      repWriteUrl();
+      repUpdate();
+    });
+  };
+  on('rDest', 'dests'); on('rProj', 'projects');
+  const R = repRange();
+  const from = document.getElementById('rFrom'), to = document.getElementById('rTo'), all = document.getElementById('rAll');
+  if (from) { from.value = R.from; from.addEventListener('change', () => { repSetRange(from.value, (to && to.value) || R.to); repWriteUrl(); repUpdate(); }); }
+  if (to) { to.value = R.to; to.addEventListener('change', () => { repSetRange((from && from.value) || R.from, to.value); repWriteUrl(); repUpdate(); }); }
+  if (all) all.addEventListener('click', () => {
+    if (R.allOn) {
+      const lr = REP.lastRange;
+      const last = REP.days[REP.days.length - 1] || '';
+      if (lr && !(lr.from === REP.days[0] && lr.to === last)) repSetRange(lr.from, lr.to);
+      else repSetRange(last, last);
+    } else {
+      REP.f.days.clear();
+    }
+    repWriteUrl(); repUpdate();
+  });
+  /* a date typed by hand, same rules as the dashboard: read it, check the
+     report has that day, then move. The range note prints what it resolved to. */
+  const fi = document.getElementById('rFromT'), ti = document.getElementById('rToT');
+  if (fi && ti) {
+    const apply = () => {
+      const err = document.getElementById('rTypeErr');
+      const now = repRange();
+      const ref = now.to || now.from || (REP.days[REP.days.length - 1] || '');
+      const aTxt = String(fi.value || '').trim(), bTxt = String(ti.value || '').trim();
+      let res;
+      if (aTxt && !bTxt && /[\u2013\u2014~]|\s-\s|\bto\b/i.test(aTxt)) res = ddParseRange(aTxt, ref);
+      else {
+        const a = ddParseDate(aTxt, ref);
+        if (!a.iso) { if (err) err.textContent = a.err === 'empty' ? '' : tt('that date does not read'); return; }
+        const b = bTxt ? ddParseDate(bTxt, a.iso) : a;
+        if (!b.iso) { if (err) err.textContent = tt('that date does not read'); return; }
+        res = { from: a.iso, to: b.iso };
+        if (res.to < res.from) { if (err) err.textContent = tt('that range runs backwards'); return; }
+      }
+      let from = res.from, to = res.to, note = '';
+      if (from === to && !REP.days.includes(from)) { if (err) err.textContent = dayLong(from) + ' ' + tt('has no cutting rows'); return; }
+      const fit = ddClampRange(res, REP.days);
+      if (fit.empty) { if (err) err.textContent = tt('has no cutting rows'); return; }
+      if (fit.from !== from) note = dayLong(from) + ' ' + tt('has no cutting rows');
+      else if (fit.to !== to) note = dayLong(to) + ' ' + tt('has no cutting rows');
+      from = fit.from; to = fit.to;
+      if (err) err.textContent = note;
+      repSetRange(from, to); repWriteUrl(); repUpdate();
+    };
+    const go = ev => { if (ev && ev.key && ev.key !== 'Enter') return; if (ev && ev.preventDefault) ev.preventDefault(); apply(); };
+    fi.addEventListener('keydown', go); ti.addEventListener('keydown', go);
+    fi.addEventListener('change', apply); ti.addEventListener('change', apply);
+    fi.addEventListener('focus', () => fi.select()); ti.addEventListener('focus', () => ti.select());
+  }
+  const c = document.getElementById('rClear');
+  if (c) c.addEventListener('click', () => {
+    R_DIMS.forEach(d => REP.f[d.k].clear());
+    repWriteUrl();
+    repUpdate();
+  });
+}
+async function repUpdate() {
+  REP.err = null;
+  try { await repLoad(); } catch (e) { REP.err = T('rep.err', e && e.message ? e.message : ''); }
+  try { repRender(); } catch (e) { REP.err = T('rep.err', e && e.message ? e.message : ''); repRender(); }
+}
+async function repBoot() {
+  repReadUrl();
+  const sheet = document.getElementById('sheet');
+  if (sheet) sheet.innerHTML = `<div class="loading">${esc(T('rep.loading'))}</div>`;
+  await repUpdate();
+}
+
+boot();
+</script>
+<div style="position:fixed;right:8px;bottom:4px;font:10px sans-serif;opacity:.5;z-index:5">Developed by Mahmoud Elsayed</div>
+</body>
+<div id="buildstamp" data-i18n-skip style="font:500 10px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.05em;opacity:.45;padding:6px 2px">build 20261212a1</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</html>
