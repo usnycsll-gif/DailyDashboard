@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="build" content="20261212a1">
+<meta name="build" content="20261213a2">
 <!--buildguard-->
 <script>/* never run an old build: reload once if this tab holds a different one */
 (function(){try{var m=document.querySelector('meta[name="build"]');if(!m)return;var b=m.content,k='dd-build',seen=localStorage.getItem(k);
@@ -3883,12 +3883,16 @@ async function bootAuth() {
   }
 }
 
+async function apiWhy(res) {
+  try { const t = await res.text(); try { const j = JSON.parse(t); return String(j.error || j.message || t).slice(0, 200); } catch (e) { return t.slice(0, 200); } }
+  catch (e) { return ''; }
+}
 async function loadDay(day) {
   /* the cards shimmer while the day is on its way; the box never changes size */
   try { moBusy(true); } catch (e) {}
   try {
   const res = await apiFetch('/api/day/' + encodeURIComponent(day || 'latest'));
-  if (!res.ok) throw new Error('The cutting API answered ' + res.status);
+  if (!res.ok) { const w = await apiWhy(res); throw new Error('The cutting API answered ' + res.status + (w ? ' \u2014 ' + w : '')); }
   const data = await res.json();
   if (!Array.isArray(data.rows) || !data.rows.length) throw new Error('The cutting API returned no rows for ' + data.date);
   RAW = data.rows;
@@ -4723,6 +4727,19 @@ if (MO_REDUCED.addEventListener) MO_REDUCED.addEventListener('change', () => { i
 
 /* ================= wire up ================= */
 async function boot(hasImport) {
+  /* the import button is wired first: a load error below ends boot() early, and
+     an empty database must still be able to receive its first upload */
+  { const ib = $('importBtn'), fi = $('fileInput');
+    if (ib) ib.onclick = () => $('fileInput').click();
+    if (fi && !fi.dataset.wired) {
+      fi.dataset.wired = '1';
+      fi.addEventListener('change', async ev => {
+        const f = ev.target.files && ev.target.files[0];
+        ev.target.value = '';
+        if (f) await importSheet(f, 'dash');
+      });
+    }
+  }
   if (!hasImport) {
     const dm0 = /[?&]day=(\d{4}-\d{2}-\d{2})/.exec(location.search || '');
     if (dm0) { OV_FROM = OV_TO = dm0[1]; OV_ALL = false; OV_DAY_LOCK = true; }
@@ -4774,7 +4791,7 @@ async function boot(hasImport) {
       else {
         try { await liveRangeLoad(); } catch (err) { showLoadError(err); return; }
       }
-    } else {
+    } else if (API_DAYS.length || !dr || !dr.body) {   /* an empty database has no day to load yet */
       try { await loadDay(dm0 ? dm0[1] : undefined); } catch (err) { showLoadError(err); return; }
       build();
     }
@@ -4935,12 +4952,6 @@ async function boot(hasImport) {
   $('exportBtn').onclick = () => exportWorkbook();
   { const eb = $('exportNetBtn'); if (eb) eb.onclick = () => exportBuiltWorkbook(); }
 
-  $('importBtn').onclick = () => $('fileInput').click();
-  $('fileInput').addEventListener('change', async ev => {
-    const f = ev.target.files && ev.target.files[0];
-    ev.target.value = '';
-    if (f) await importSheet(f, 'dash');
-  });
   $('srcNote').addEventListener('click', ev => {
     if (ev.target.closest('[data-go="analytics"]')) { ev.preventDefault(); anShow('analytics'); }
   });
@@ -5767,7 +5778,7 @@ function anEntry(r) {
 async function anLoadDay(date) {
   if (AN.cache[date]) return;
   const r = await apiFetch('/api/day/' + encodeURIComponent(date));
-  if (!r.ok) throw new Error('The cutting API answered ' + r.status + ' for ' + date);
+  if (!r.ok) { const w = await apiWhy(r); throw new Error('The cutting API answered ' + r.status + ' for ' + date + (w ? ' \u2014 ' + w : '')); }
   const data = await r.json();
   AN.cache[date] = (data.rows || []).map(anEntry);
 }
@@ -5779,7 +5790,7 @@ async function anLoad() {
   anEl('anSub').textContent = 'Loading the cutting data…';
   try {
     const r = await apiFetch('/api/days');
-    if (!r.ok) throw new Error('The cutting API answered ' + r.status);
+    if (!r.ok) { const w = await apiWhy(r); throw new Error('The cutting API answered ' + r.status + (w ? ' \u2014 ' + w : '')); }
     const d = await r.json();
     if (gen !== AN.gen) return;
     AN.days = (d.days || []).map(x => x.date).filter(Boolean).sort();
